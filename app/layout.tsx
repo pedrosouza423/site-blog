@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, PT_Sans_Caption } from "next/font/google";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
 import "./globals.css";
 
@@ -27,7 +28,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <Header />
-        {children}
+        <div className="flex flex-1 flex-col">{children}</div>
+        <Footer />
       </body>
     </html>
   );
