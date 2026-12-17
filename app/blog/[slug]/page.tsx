@@ -28,8 +28,8 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
             Blog
           </Link>
           <ChevronRightIcon size={16} className="text-gray-300" aria-hidden />
-          <span aria-current="page" className="text-blue-200">
-            Post
+          <span aria-current="page" className="max-w-40 truncate text-blue-200 md:max-w-xs">
+            {post.title}
           </span>
         </nav>
         <ShareActions />
