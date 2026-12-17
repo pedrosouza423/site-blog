@@ -10,7 +10,7 @@
     --font-sans: var(--font-sans)
   }
   :root {
-    --background: #16181D; /* gray-500 */
+    --background: #101216; /* gray-700 */
     --foreground: #E9EAEC; /* gray-100 */
     --card: oklch(1 0 0);
     --card-foreground: oklch(0.145 0 0);
