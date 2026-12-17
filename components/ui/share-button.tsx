@@ -19,7 +19,7 @@ export function ShareButton({
       data-slot="share-button"
       className={cn(
         "text-action-sm inline-flex items-center justify-center gap-2 rounded-lg border border-gray-400 bg-gray-700 text-gray-100 transition-colors outline-none hover:border-blue-200 hover:text-blue-200 focus-visible:border-blue-200 focus-visible:text-blue-200",
-        children ? "h-10 px-4" : "size-12",
+        children ? "h-10 px-4" : "size-10 md:size-12",
         className,
       )}
       {...props}
