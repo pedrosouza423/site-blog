@@ -10,7 +10,7 @@ const cta = buttonVariants({ variant: "secondary", tone: "light" });
 // Figma > Navegação > Navbar (desktop / mobile)
 export function Header() {
   return (
-    <header className="relative border-b border-gray-500 bg-gray-700">
+    <header className="relative z-50 border-b border-gray-500 bg-gray-700">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-6">
         <Link href="/" aria-label="Site.Set — página inicial">
           <Image
@@ -24,7 +24,7 @@ export function Header() {
           <Image
             src="/assets/Brand-Icon.svg"
             alt="Site.Set"
-            width={41}
+            width={37}
             height={40}
             priority
             className="md:hidden"
