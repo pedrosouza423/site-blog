@@ -4,10 +4,15 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 // Botão "Criar loja grátis →" usado na Home e na seção final.
-export function CtaLink({ className, children = "Criar loja grátis", ...props }: Omit<React.ComponentProps<typeof Link>, "href"> & { href?: string }) {
+export function CtaLink({
+  className,
+  children = "Criar loja grátis",
+  href = "/comecar",
+  ...props
+}: Partial<React.ComponentProps<typeof Link>>) {
   return (
     <Link
-      href="/comecar"
+      href={href}
       className={cn(buttonVariants({ tone: "deep" }), "gap-2", className)}
       {...props}
     >
