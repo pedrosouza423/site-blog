@@ -10,7 +10,7 @@ const cta = buttonVariants({ variant: "secondary", tone: "light" });
 // Figma > Navegação > Navbar (desktop / mobile)
 export function Header() {
   return (
-    <header className="relative border-b border-gray-400 bg-gray-500">
+    <header className="relative border-b border-gray-500 bg-gray-700">
       <div className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-6">
         <Link href="/" aria-label="Site.Set — página inicial">
           <Image

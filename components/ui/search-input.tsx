@@ -17,7 +17,7 @@ export function SearchInput({
   return (
     <div
       className={cn(
-        "group flex h-10 w-full max-w-[200px] items-center gap-2 rounded-lg border border-gray-400 bg-gray-700 px-3 transition-colors focus-within:border-blue-200 hover:border-gray-300 focus-within:hover:border-blue-200",
+        "group flex h-10 w-full items-center gap-2 rounded-lg border border-gray-400 bg-gray-700 px-3 transition-colors focus-within:border-blue-200 hover:border-gray-300 focus-within:hover:border-blue-200",
         className,
       )}
     >
