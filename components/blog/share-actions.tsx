@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   FacebookIcon,
   LinkedinIcon,
@@ -16,11 +16,28 @@ export function ShareActions() {
   const open = (base: string) =>
     window.open(`${base}${encodeURIComponent(window.location.href)}`, "_blank", "noopener,noreferrer");
 
+  const [failed, setFailed] = useState(false);
+
   const copy = async () => {
-    await navigator.clipboard.writeText(window.location.href);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setFailed(false);
+      setCopied(true);
+    } catch {
+      // Sem permissão ou origem insegura (http): avisa em vez de falhar em silêncio.
+      setCopied(false);
+      setFailed(true);
+    }
   };
+
+  useEffect(() => {
+    if (!copied && !failed) return;
+    const t = setTimeout(() => {
+      setCopied(false);
+      setFailed(false);
+    }, 2000);
+    return () => clearTimeout(t);
+  }, [copied, failed]);
 
   return (
     <div className="flex gap-2">
@@ -37,7 +54,7 @@ export function ShareActions() {
       <ShareButton icon={SlackIcon} aria-label="Copiar link para compartilhar no Slack" onClick={copy} />
       <ShareButton icon={LinkIcon} aria-label="Copiar link" onClick={copy} />
       <span role="status" className="sr-only">
-        {copied ? "Link copiado" : ""}
+        {copied ? "Link copiado" : failed ? "Não foi possível copiar o link" : ""}
       </span>
     </div>
   );
